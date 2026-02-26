@@ -1,5 +1,6 @@
 ﻿using LoanAI.Application.Interfaces;
 using LoanAI.Infrastructure.AI;
+using LoanAI.Infrastructure.Documents;
 using LoanAI.Infrastructure.VectorStore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -32,6 +33,8 @@ public static class ServiceRegistration
             client.BaseAddress = new Uri(qdrantUrl);
             client.Timeout = TimeSpan.FromMinutes(2);
         });
+
+        services.AddScoped<IDocumentService, DocumentService>();
 
         return services;
     }
