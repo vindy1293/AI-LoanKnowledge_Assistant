@@ -1,8 +1,10 @@
 ﻿using LoanAI.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LoanAI.Api.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class LoanController : ControllerBase
@@ -54,6 +56,7 @@ public class LoanController : ControllerBase
         return Ok(results);
     }
 
+    
     [HttpPost("ask-rag")]
     public async Task<IActionResult> AskRag([FromBody] AskRequest request)
     {
